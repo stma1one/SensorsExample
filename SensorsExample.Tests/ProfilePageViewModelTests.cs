@@ -6,51 +6,52 @@ namespace SensorsExample.Tests;
 
 /// <summary>
 /// בדיקות יחידה (Unit Tests) עבור <see cref="ProfilePageViewModel"/> באמצעות <c>xunit.v3</c>.
-/// משתמשות במימושי דמה (Fakes) ל-<see cref="IProfileStorageService"/> ו-<see cref="IMediaPickerService"/>
-/// כדי לבודד את הלוגיקה מתלות ב-Preferences, SecureStorage ומצלמת המכשיר.
+/// משתמשות בתת-מחלקות דמה (Fakes) היורשות מ-<see cref="ProfileStorageService"/> ומ-<see cref="MediaPickerService"/>
+/// כדי לבודד את הלוגיקה מתלות ב-Preferences, SecureStorage ומצלמת המכשיר ללא ממשקים מיותרים.
 /// </summary>
 public class ProfilePageViewModelTests
 {
-    private sealed class FakeProfileStorageService : IProfileStorageService
+    private sealed class FakeProfileStorageService : ProfileStorageService
     {
         public int SavedProfileId { get; set; }
         public string? SavedPassword { get; set; }
         public int SaveProfileIdCalls { get; private set; }
         public int SavePasswordCalls { get; private set; }
 
-        public void SaveProfileId(int profileId)
+        public override void SaveProfileId(int profileId)
         {
             SavedProfileId = profileId;
             SaveProfileIdCalls++;
         }
 
-        public int GetProfileId() => SavedProfileId;
+        public override int GetProfileId() => SavedProfileId;
 
-        public Task SavePasswordAsync(string password)
+        public override Task SavePasswordAsync(string password)
         {
             SavedPassword = password;
             SavePasswordCalls++;
             return Task.CompletedTask;
         }
 
-        public Task<string?> GetPasswordAsync() => Task.FromResult(SavedPassword);
+        public override Task<string?> GetPasswordAsync() => Task.FromResult(SavedPassword);
     }
 
-    private sealed class FakeMediaPickerService : IMediaPickerService
+    private sealed class FakeMediaPickerService : MediaPickerService
     {
-        public bool IsCaptureSupported { get; set; } = true;
+        public bool CaptureSupported { get; set; } = true;
+        public override bool IsCaptureSupported => CaptureSupported;
         public string? NextCapturedPath { get; set; }
         public string? NextPickedPath { get; set; }
         public int CaptureCalls { get; private set; }
         public int PickCalls { get; private set; }
 
-        public Task<string?> CapturePhotoAsync()
+        public override Task<string?> CapturePhotoAsync()
         {
             CaptureCalls++;
             return Task.FromResult(NextCapturedPath);
         }
 
-        public Task<string?> PickPhotoAsync()
+        public override Task<string?> PickPhotoAsync()
         {
             PickCalls++;
             return Task.FromResult(NextPickedPath);
@@ -177,7 +178,7 @@ public class ProfilePageViewModelTests
     public async Task ApplyProfileImageChoiceAsync_CaptureNotSupported_SetsStatusMessage()
     {
         // Arrange
-        var media = new FakeMediaPickerService { IsCaptureSupported = false };
+        var media = new FakeMediaPickerService { CaptureSupported = false };
         var vm = new ProfilePageViewModel(new FakeProfileStorageService(), media);
 
         // Act

@@ -32,13 +32,13 @@
       <section class="lane svc" data-guide-block="services">
         <h2>1. RegisterServices()</h2>
         <div class="card">
-          <b>IProfileStorageService</b>
-          ProfileStorageService (Preferences + SecureStorage)
+          <b>ProfileStorageService</b>
+          Preferences + SecureStorage (מתודות virtual)
           <div><span class="life singleton">AddSingleton</span></div>
         </div>
         <div class="card">
-          <b>IMediaPickerService</b>
-          MediaPickerService (MediaPicker + CacheDirectory)
+          <b>MediaPickerService</b>
+          MediaPicker + CacheDirectory (מתודות virtual)
           <div><span class="life singleton">AddSingleton</span></div>
         </div>
       </section>
@@ -46,7 +46,7 @@
         <h2>2. RegisterViewModels()</h2>
         <div class="card">
           <b>ProfilePageViewModel</b>
-          מקבל בבנאי את IProfileStorageService ואת IMediaPickerService
+          מקבל בבנאי את ProfileStorageService ואת MediaPickerService
           <div><span class="life transient">AddTransient</span></div>
         </div>
       </section>

@@ -12,8 +12,8 @@ namespace SensorsExample.ViewModels;
 /// </summary>
 public class ProfilePageViewModel : BaseViewModel
 {
-    private readonly IProfileStorageService _profileStorageService;
-    private readonly IMediaPickerService _mediaPickerService;
+    private readonly ProfileStorageService _profileStorageService;
+    private readonly MediaPickerService _mediaPickerService;
     private readonly Profile _profile;
 
     private int _id;
@@ -162,8 +162,8 @@ public class ProfilePageViewModel : BaseViewModel
     /// <param name="profileStorageService">שירות לשמירה וקריאה מ-Preferences ומ-SecureStorage.</param>
     /// <param name="mediaPickerService">שירות לצילום ובחירת תמונות מהמכשיר.</param>
     public ProfilePageViewModel(
-        IProfileStorageService profileStorageService,
-        IMediaPickerService mediaPickerService)
+        ProfileStorageService profileStorageService,
+        MediaPickerService mediaPickerService)
     {
         _profileStorageService = profileStorageService ?? throw new ArgumentNullException(nameof(profileStorageService));
         _mediaPickerService = mediaPickerService ?? throw new ArgumentNullException(nameof(mediaPickerService));

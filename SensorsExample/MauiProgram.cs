@@ -51,8 +51,8 @@ public static class MauiProgram
     /// <returns>אותו <see cref="MauiAppBuilder"/> לשרשור קריאות (Fluent API).</returns>
     public static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
     {
-        builder.Services.AddSingleton<IProfileStorageService, ProfileStorageService>();
-        builder.Services.AddSingleton<IMediaPickerService, MediaPickerService>();
+        builder.Services.AddSingleton<ProfileStorageService>();
+        builder.Services.AddSingleton<MediaPickerService>();
         return builder;
     }
 
