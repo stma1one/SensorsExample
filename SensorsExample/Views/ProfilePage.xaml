@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SensorsExample.ViewModels"
+             x:DataType="viewmodels:ProfilePageViewModel"
+             x:Class="SensorsExample.Views.ProfilePage"
+             Title="ProfilePage">
+    <VerticalStackLayout>
+        <Image Aspect="AspectFit" Source="{Binding ProfileImageUrl}">
+            <Image.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ChangeProfileImageCommand}" />
+            </Image.GestureRecognizers>
+        </Image>
+    </VerticalStackLayout>
+</ContentPage>
