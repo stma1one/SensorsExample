@@ -29,6 +29,9 @@ public class MediaPickerService
     /// <returns>נתיב מקומי לקובץ התמונה, או <c>null</c> אם המשתמש ביטל את הצילום.</returns>
     public virtual async Task<string?> CapturePhotoAsync()
     {
+#if ANDROID
+        return await SensorsExample.Platforms.Android.AndroidCameraCapture.CaptureToGalleryAndCacheAsync();
+#else
         if (!IsCaptureSupported)
         {
             return null;
@@ -41,6 +44,7 @@ public class MediaPickerService
         }
 
         return await SaveFileToCacheAsync(photo);
+#endif
     }
 
     /// <summary>

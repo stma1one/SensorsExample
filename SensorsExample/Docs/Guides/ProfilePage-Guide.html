@@ -200,8 +200,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 התמונה שצולמה נשמרת <strong>אך ורק בתיקיית ה-Cache הפנימית של האפליקציה</strong>. לתיקייה זו אין גישה משאר האפליקציות במכשיר, והיא <strong>אינה נסרקת על-ידי ה-MediaStore של Android</strong>. לכן אפליקציית הגלריה ובורר התמונות של מערכת ההפעלה (<code>PickPhotosAsync</code>) כלל לא יודעים שהקובץ קיים.</li>
 <li><strong>התנהגות <code>MediaPicker.Default.CapturePhotoAsync()</code>:</strong>
 הפעולה מפעילה את המצלמה במצב צילום זמני (<code>ACTION_IMAGE_CAPTURE</code>) ומחזירה את התוצאה אל האפליקציה המזמינה בלבד — היא לא שומרת עותק אוטומטי בתיקיית <code>DCIM/Camera</code> הציבורית.</li>
-<li><strong>כיצד כן ניתן לגרום לתמונה להופיע בגלריה (אם רוצים)?</strong>
-ב-Android (API 29+) יש לשמור עותק של התמונה ב-<strong>MediaStore הציבורי</strong> (<code>MediaStore.Images.Media.ExternalContentUri</code>) דרך <code>ContentResolver</code> ו-<code>ContentValues</code> (למשל תחת <code>Pictures/SensorsExample</code>). להסבר מפורט בשפה פשוטה ושלב-אחר-שלב ראו את <a href="Android-Gallery-MediaStore-Guide.md">נספח <code>ContentValues</code> ו-<code>MediaStore</code></a>.</li>
+<li><strong>הפתרון שיושם בפרויקט (ופותר גם את קריסת <code>com.android.camera2</code>!):</strong>
+ב-Android 13/14/15 (<code>com.android.camera2</code>), שימוש ב-<code>MediaPicker.Default.CapturePhotoAsync()</code> עלול לגרום לקריסת <strong><code>SecurityException: Permission Denial</code></strong> מול <code>microsoft.maui.essentials.fileProvider</code> בעת אישור התמונה.
+לכן הוספנו ב-<code>Platforms/Android/AndroidCameraCapture.cs</code> (ומחובר ב-<code>MainActivity.cs</code> וב-<code>MediaPickerService.cs</code>) שמירה ישירה אל <strong><code>MediaStore</code> הציבורי</strong> (<code>Pictures/SensorsExample</code>) עם <code>ContentValues</code> + <code>ContentResolver</code>.
+<ul>
+<li><strong>התוצאה הכפולה:</strong> אין יותר גישה ל-<code>FileProvider</code> (הקריסה נעלמת!), <strong>וגם</strong> התמונה מופיעה מיד בגלריה וב-<code>PickPhotosAsync()</code>.</li>
+<li>להסבר מלא בשפה פשוטה ושלב-אחר-שלב ראו את <a href="Android-Gallery-MediaStore-Guide.pdf">נספח <code>ContentValues</code> ו-<code>MediaStore</code></a>.</li>
+<li>לסידור ה-DI והשירותים ראו את <a href="DI-And-Services-Guide.pdf">מדריך <code>DI</code> ושירותים</a>.</li>
+</ul>
+</li>
 </ol>
 <hr />
 <h2>שלושת הבאגים שתוקנו בקוד המקורי</h2>
