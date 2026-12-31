@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MainPage — דף תבנית ברירת מחדל</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", "Heebo", Arial, sans-serif; }
+    body { margin: 0; padding: 24px; background: #eef1f7; display: flex; justify-content: center; }
+    .phone { width: 390px; background: #fff; border-radius: 32px; border: 8px solid #1e293b; overflow: hidden; }
+    .topbar { background: #64748b; color: #fff; padding: 14px 20px; font-weight: 700; display: flex; justify-content: space-between; }
+    .badge { font-size: 11px; background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 999px; }
+    .body { padding: 36px 24px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+    .note { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 12px; font-size: 13px; color: #475569; }
+    .btn { background: #512BD4; color: #fff; padding: 12px; border-radius: 10px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="phone" data-guide-overview>
+    <div class="topbar">
+      <span>MainPage</span>
+      <span class="badge">תבנית בסיס</span>
+    </div>
+    <div class="body">
+      <section data-guide-block="template-note">
+        <div style="font-size:48px;">🤖</div>
+        <h2 style="margin:8px 0 4px;">Hello, World!</h2>
+        <p class="note">דף ברירת המחדל שנוצר מתבנית .NET MAUI. מסך הפתיחה הפעיל של האפליקציה ב-AppShell.xaml הוא <b>ProfilePage</b>.</p>
+        <div class="btn">Click me (CounterBtn)</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+

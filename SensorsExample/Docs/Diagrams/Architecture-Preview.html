@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>תרשימי ארכיטקטורה — תיק פרויקט .NET MAUI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Fira+Code:wght@500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    body { font-family: 'Assistant', 'Segoe UI', Tahoma, sans-serif; background: #ffffff; color: #0f172a; margin: 20px; }
+    .card { width: 1360px; max-width: 100%; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); border: 2px solid #cbd5e1; border-radius: 18px; padding: 22px 26px; margin: 0 auto 24px auto; box-shadow: 0 4px 12px rgba(15,23,42,0.06); }
+    h2 { color: #0c4a6e; margin: 0 0 16px 0; font-size: 24px; font-weight: 800; text-align: center; }
+    .diagram-visual { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; }
+    /* Overview 4-layer + Side column */
+    .ov-layout { display: grid; grid-template-columns: 3.1fr 1.15fr; gap: 16px; align-items: stretch; }
+    .ov-main { display: flex; flex-direction: column; gap: 9px; }
+    .ov-layer { border-radius: 12px; padding: 12px 16px; border: 2px solid; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .ov-views { background: #eef2ff; border-color: #818cf8; }
+    .ov-viewmodels { background: #f5f3ff; border-color: #a78bfa; }
+    .ov-services { background: #f0fdfa; border-color: #2dd4bf; }
+    .ov-models { background: #eff6ff; border-color: #60a5fa; }
+    .ov-layer-head { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .ov-tag { font-weight: 800; font-size: 15px; color: #0f172a; }
+    .ov-sub { font-size: 12px; color: #475569; font-family: 'Fira Code', Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+    .ov-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 480px; }
+    .ov-pill { font-family: 'Fira Code', Consolas, monospace; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 7px; background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; direction: ltr; unicode-bidi: isolate; }
+    .ov-side { display: flex; flex-direction: column; gap: 12px; }
+    .ov-side-box { flex: 1; border-radius: 12px; padding: 14px; border: 2px solid; display: flex; flex-direction: column; justify-content: center; }
+    .ov-di { background: #fffbeb; border-color: #f59e0b; }
+    .ov-tests { background: #ecfdf5; border-color: #10b981; }
+    .ov-side-title { font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 6px; direction: ltr; unicode-bidi: isolate; }
+    .ov-di .ov-side-title { color: #92400e; }
+    .ov-tests .ov-side-title { color: #065f46; }
+    .ov-side-body { font-family: 'Fira Code', Consolas, monospace; font-size: 11.5px; color: #334155; line-height: 1.55; direction: ltr; unicode-bidi: isolate; }
+    /* Flow bands */
+    .flow-band { text-align: center; padding: 3px 8px; }
+    .flow-band-text { display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 12px; font-size: 11.5px; font-weight: 700; color: #334155; direction: ltr; unicode-bidi: isolate; }
+    /* Screen flow routes row */
+    .nav-edges-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-row-title { font-weight: 700; font-size: 12px; color: #334155; }
+    .nav-pill { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 9px; font-size: 11.5px; color: #1e293b; direction: ltr; unicode-bidi: isolate; }
+    /* 4 Horizontal UML Swimlanes */
+    .swimlane { border-radius: 10px; padding: 10px 12px; border: 2px solid; margin-bottom: 4px; }
+    .lane-views { background: #eef2ff; border-color: #6366f1; }
+    .lane-vm { background: #f5f3ff; border-color: #8b5cf6; }
+    .lane-svc { background: #f0fdfa; border-color: #14b8a6; }
+    .lane-mod { background: #eff6ff; border-color: #3b82f6; }
+    .swimlane-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #1e293b; margin-bottom: 8px; direction: ltr; unicode-bidi: isolate; }
+    .swimlane-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .uml-card { background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(15,23,42,0.06); }
+    .card-views { border-color: #818cf8; }
+    .card-views .uml-header { background: linear-gradient(135deg, #4338ca, #6366f1); color: #ffffff; }
+    .card-viewmodels { border-color: #a78bfa; }
+    .card-viewmodels .uml-header { background: linear-gradient(135deg, #6d28d9, #8b5cf6); color: #ffffff; }
+    .card-base { border-color: #7c3aed; }
+    .card-base .uml-header { background: linear-gradient(135deg, #4c1d95, #6d28d9); color: #ffffff; }
+    .card-iface { border-color: #2dd4bf; }
+    .card-iface .uml-header { background: linear-gradient(135deg, #0f766e, #14b8a6); color: #ffffff; }
+    .card-services { border-color: #14b8a6; }
+    .card-services .uml-header { background: linear-gradient(135deg, #115e59, #0d9488); color: #ffffff; }
+    .card-models { border-color: #60a5fa; }
+    .card-models .uml-header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; }
+    .card-dto { border-color: #f59e0b; }
+    .card-dto .uml-header { background: linear-gradient(135deg, #b45309, #d97706); color: #ffffff; }
+    .uml-header { padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .uml-title { font-size: 12.5px; font-weight: 800; font-family: 'Fira Code', Consolas, monospace; }
+    .uml-role-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.22); color: #ffffff; }
+    .uml-member.tag { color: #0369a1; font-weight: 700; }
+    .uml-member.cmd { color: #6d28d9; font-weight: 700; }
+    .uml-member.mth { color: #0f766e; font-weight: 700; }
+    .grid-data { display: grid; grid-template-columns: 4fr 3fr; gap: 12px; }
+    .sub-box { background: rgba(255,255,255,0.7); border: 1.5px dashed #93c5fd; border-radius: 10px; padding: 8px; }
+    .sub-box.dto-box { border-color: #fcd34d; background: #fffbeb; }
+    .sub-hdr { font-size: 12px; font-weight: 800; color: #1e40af; margin-bottom: 6px; }
+    .dto-box .sub-hdr { color: #92400e; }
+    /* Enriched Screen Flow Cards */
+    .sf-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 6px; }
+    .sf-card { background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+    .sf-card-head { padding: 8px 12px; color: #ffffff; text-align: center; }
+    .sf-card-title { font-weight: 800; font-size: 13.5px; font-family: Consolas, monospace; }
+    .sf-card-body { padding: 10px 12px; }
+    .sf-vm-pill { text-align: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px; font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .sf-bullets { margin: 0; padding-inline-start: 18px; font-size: 11.5px; color: #334155; line-height: 1.5; }
+    .sf-shared-strip { margin-top: 12px; padding: 8px 14px; background: #f0fdfa; border: 1.5px solid #5eead4; border-radius: 10px; text-align: center; font-size: 12px; color: #134e4a; font-weight: 600; }
+    /* Visual ERD Cards */
+    .erd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .erd-card { background: #ffffff; border: 2px solid #334155; border-radius: 12px; overflow: hidden; }
+    .erd-blue { border-color: #2563eb; } .erd-blue .erd-header { background: #2563eb; }
+    .erd-teal { border-color: #0d9488; } .erd-teal .erd-header { background: #0d9488; }
+    .erd-purple { border-color: #7c3aed; } .erd-purple .erd-header { background: #7c3aed; }
+    .erd-amber { border-color: #d97706; } .erd-amber .erd-header { background: #d97706; }
+    .erd-indigo { border-color: #4f46e5; } .erd-indigo .erd-header { background: #4f46e5; }
+    .erd-header { padding: 8px 12px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; }
+    .erd-title { font-weight: 800; font-size: 14px; font-family: Consolas, monospace; }
+    .erd-role { font-size: 10.5px; background: rgba(255,255,255,0.22); padding: 2px 8px; border-radius: 999px; }
+    .erd-body { padding: 8px 10px; }
+    .erd-row { display: flex; align-items: center; gap: 8px; padding: 4px 2px; border-bottom: 1px solid #f1f5f9; font-family: Consolas, monospace; font-size: 11.5px; }
+    .erd-row:last-child { border-bottom: none; }
+    .erd-badge { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; min-width: 30px; text-align: center; }
+    .badge-pk { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+    .badge-fk { background: #dbeafe; color: #1e40af; border: 1px solid #60a5fa; }
+    .badge-nn { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .badge-uq { background: #f3e8ff; color: #6b21a8; border: 1px solid #c084fc; }
+    .badge-col { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
+    .badge-nav { background: #ede9fe; color: #5b21b6; border: 1px solid #a78bfa; }
+    .erd-col-name { font-weight: 700; color: #0f172a; flex: 1; }
+    .erd-col-type { color: #64748b; font-size: 10.5px; }
+    .erd-nav-head { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #cbd5e1; font-size: 10.5px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .erd-rel-strip { margin-top: 12px; padding: 8px 12px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 11.5px; }
+    .erd-rel-title { font-weight: 700; color: #0f172a; }
+    .erd-rel-pill { background: #ffffff; border: 1px solid #94a3b8; border-radius: 6px; padding: 2px 8px; font-family: Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+    .erd-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .erd-note { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #334155; line-height: 1.45; }
+    .erd-note strong { display: block; color: #0f172a; margin-bottom: 3px; font-size: 11.5px; }
+    .uml-section { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; font-family: Consolas, monospace; font-size: 11px; color: #1e293b; }
+    .uml-section:last-child { border-bottom: none; }
+    .uml-member { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .uml-empty { color: #94a3b8; font-style: italic; font-size: 10.5px; }
+    .uml-legend { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 11.5px; color: #334155; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+    .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot-views { background: #4f46e5; }
+    .dot-vm { background: #7c3aed; }
+    .dot-svc { background: #0d9488; }
+    .dot-mod { background: #2563eb; }
+    .dot-dto { background: #d97706; }
+    .leg-sep { color: #cbd5e1; }
+    .leg-rel { font-family: Consolas, monospace; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 2px 7px; direction: ltr; unicode-bidi: isolate; }
+  </style>
+</head>
+<body>
+  <main data-guide-overview>
+    <section class="card" data-guide-block="architecture-overview">
+      <h2>1. מבט-על על הארכיטקטורה (Architecture Overview)</h2>
+      <div class="ov-layout">
+  <div class="ov-main">
+    <div class="ov-layer ov-views">
+      <div class="ov-layer-head"><span class="ov-tag">1. Views (UI / XAML)</span><span class="ov-sub" dir="ltr">AppShell &amp; ContentPages (2)</span></div>
+      <div class="ov-pills"><span class="ov-pill pill-views" dir="ltr">AppShell</span><span class="ov-pill pill-views" dir="ltr">MainPage</span><span class="ov-pill pill-views" dir="ltr">ProfilePage</span></div>
+    </div>
+    <div class="flow-band"><span class="flow-band-text" dir="ltr">Data Binding (x:DataType) &#8596; ICommand / CanExecute</span></div>
+    <div class="ov-layer ov-viewmodels">
+      <div class="ov-layer-head"><span class="ov-tag">2. ViewModels (Presentation Logic)</span><span class="ov-sub" dir="ltr">INotifyPropertyChanged &amp; State</span></div>
+      <div class="ov-pills"><span class="ov-pill pill-vm" dir="ltr">BaseViewModel</span><span class="ov-pill pill-vm" dir="ltr">ProfilePageViewModel</span></div>
+    </div>
+    <div class="flow-band"><span class="flow-band-text" dir="ltr">Constructor DI Injection &#8594; async / await</span></div>
+    <div class="ov-layer ov-services">
+      <div class="ov-layer-head"><span class="ov-tag">3. Services, Constants &amp; DI</span><span class="ov-sub" dir="ltr">Business Logic, APIs &amp; Persistence</span></div>
+      <div class="ov-pills"><span class="ov-pill pill-svc" dir="ltr">MauiProgram</span><span class="ov-pill pill-svc" dir="ltr">IMediaPickerService</span><span class="ov-pill pill-svc" dir="ltr">IProfileStorageService</span><span class="ov-pill pill-svc" dir="ltr">MediaPickerService</span><span class="ov-pill pill-svc" dir="ltr">ProfileStorageService</span></div>
+    </div>
+    <div class="flow-band"><span class="flow-band-text" dir="ltr">ORM / SQLite / JSON DTO Mapping &#8594; Models</span></div>
+    <div class="ov-layer ov-models">
+      <div class="ov-layer-head"><span class="ov-tag">4. Models &amp; DTOs (Domain Data)</span><span class="ov-sub" dir="ltr">Entities &amp; Transfer Objects</span></div>
+      <div class="ov-pills"><span class="ov-pill pill-mod" dir="ltr">Profile</span></div>
+    </div>
+  </div>
+  <aside class="ov-side">
+    <div class="ov-side-box ov-di">
+      <div class="ov-side-title" dir="ltr">DI Container</div>
+      <div class="ov-side-body" dir="ltr">MauiProgram.cs<br/>RegisterServices()<br/>RegisterViewModels()<br/>RegisterViews()</div>
+    </div>
+    <div class="ov-side-box ov-tests">
+      <div class="ov-side-title" dir="ltr">Unit Tests (xUnit v3)</div>
+      <div class="ov-side-body" dir="ltr">&lt;AppName&gt;.Tests<br/>ViewModels &amp; Services<br/>Offline Fakes (AAA)</div>
+    </div>
+  </aside>
+</div>
+    </section>
+    <section class="card" data-guide-block="screen-flow">
+      <h2>2. תרשים זרימת מסכים (Screen Flow Diagram)</h2>
+      <div class="diagram-visual"><svg viewBox="0 0 960 118" width="100%" style="max-width:1320px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrowHead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#475569"/></marker></defs><path d="M 480 58 L 480 76 L 366 76 L 366 110" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowHead)" /><path d="M 480 58 L 480 76 L 594 76 L 594 110" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrowHead)" /><rect x="340" y="14" width="280" height="44" rx="12" fill="#0369a1"/><text x="480" y="41" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">AppShell — נקודת פתיחה וניווט ראשי</text></svg><div class="sf-cards-grid"><div class="sf-card" style="border-color:#2563eb;"><div class="sf-card-head" style="background:#2563eb;"><div class="sf-card-title" dir="ltr">MainPage</div></div><div class="sf-card-body"><div class="sf-vm-pill" dir="ltr">(BindingContext)</div><ul class="sf-bullets"><li>אינטראקציית משתמש ו-Data Binding</li></ul></div></div><div class="sf-card" style="border-color:#0d9488;"><div class="sf-card-head" style="background:#0d9488;"><div class="sf-card-title" dir="ltr">ProfilePage</div></div><div class="sf-card-body"><div class="sf-vm-pill" dir="ltr">(BindingContext)</div><ul class="sf-bullets"><li>אינטראקציית משתמש ו-Data Binding</li></ul></div></div></div><div class="sf-shared-strip">כל המסכים חולקים שירותים מוזרקים דרך <code>MauiProgram</code> (DI): <span dir="ltr">MauiProgram, IMediaPickerService, IProfileStorageService, MediaPickerService, ProfileStorageService</span></div></div>
+    </section>
+    <section class="card" data-guide-block="uml-diagram">
+      <h2>3. תרשים מחלקות לפי שכבות (UML Swimlanes)</h2>
+      <div class="diagram-visual" dir="ltr"><div class="swimlane lane-views"><div class="swimlane-label" dir="ltr">Views (UI / XAML)</div><div class="swimlane-cards"><div class="uml-card card-views" dir="ltr"><div class="uml-header"><div class="uml-title">AppShell</div><span class="uml-role-tag">Shell</span></div><div class="uml-section"><div class="uml-member tag">: Shell</div></div></div><div class="uml-card card-views" dir="ltr"><div class="uml-header"><div class="uml-title">MainPage</div><span class="uml-role-tag">View</span></div><div class="uml-section"><div class="uml-member tag">: ContentPage</div><div class="uml-member">+ int <strong>_count</strong></div></div></div><div class="uml-card card-views" dir="ltr"><div class="uml-header"><div class="uml-title">ProfilePage</div><span class="uml-role-tag">View</span></div><div class="uml-section"><div class="uml-member tag">: ContentPage</div></div></div></div></div><div class="flow-band"><span class="flow-band-text" dir="ltr">&#8595; Data Binding &amp; ICommand &#8595;</span></div><div class="swimlane lane-vm"><div class="swimlane-label" dir="ltr">ViewModels (Presentation &amp; State)</div><div class="swimlane-cards"><div class="uml-card card-base" dir="ltr"><div class="uml-header"><div class="uml-title">BaseViewModel</div><span class="uml-role-tag">Base</span></div><div class="uml-section"><div class="uml-member tag">: INotifyPropertyChanged</div></div><div class="uml-section"><div class="uml-member mth"># OnPropertyChanged() : void</div></div></div><div class="uml-card card-viewmodels" dir="ltr"><div class="uml-header"><div class="uml-title">ProfilePageViewModel</div><span class="uml-role-tag">VM</span></div><div class="uml-section"><div class="uml-member tag">: BaseViewModel</div><div class="uml-member cmd">+ ICommand <strong>SaveProfileCommand</strong></div><div class="uml-member cmd">+ ICommand <strong>ChangeProfileImageCommand</strong></div><div class="uml-member cmd">+ ICommand <strong>LoadCredentialsCommand</strong></div></div><div class="uml-section"><div class="uml-member mth">+ LoadSavedCredentialsAsync() : Task</div><div class="uml-member mth">+ ApplyProfileImageChoiceAsync() : Task</div><div class="uml-member mth">+ SaveProfileAsync() : Task</div></div></div></div></div><div class="flow-band"><span class="flow-band-text" dir="ltr">&#8595; DI Injection (Interfaces &amp; Services) &#8595;</span></div><div class="swimlane lane-svc"><div class="swimlane-label" dir="ltr">Services, Constants &amp; DI</div><div class="swimlane-cards"><div class="uml-card card-services" dir="ltr"><div class="uml-header"><div class="uml-title">MauiProgram</div><span class="uml-role-tag">Service</span></div><div class="uml-section"><div class="uml-member mth">+ CreateMauiApp() : MauiApp</div><div class="uml-member mth">+ RegisterServices() : MauiAppBuilder</div><div class="uml-member mth">+ RegisterViewModels() : MauiAppBuilder</div><div class="uml-member mth">+ RegisterViews() : MauiAppBuilder</div></div></div><div class="uml-card card-iface" dir="ltr"><div class="uml-header"><div class="uml-title">IMediaPickerService</div><span class="uml-role-tag">&lt;&lt;Interface&gt;&gt;</span></div><div class="uml-section"><div class="uml-member">+ bool <strong>IsCaptureSupported</strong></div></div><div class="uml-section"><div class="uml-member mth">+ CapturePhotoAsync() : Task&lt;string?&gt;</div><div class="uml-member mth">+ PickPhotoAsync() : Task&lt;string?&gt;</div></div></div><div class="uml-card card-iface" dir="ltr"><div class="uml-header"><div class="uml-title">IProfileStorageService</div><span class="uml-role-tag">&lt;&lt;Interface&gt;&gt;</span></div><div class="uml-section"><div class="uml-member mth">+ SaveProfileId() : void</div><div class="uml-member mth">+ GetProfileId() : int</div><div class="uml-member mth">+ SavePasswordAsync() : Task</div><div class="uml-member mth">+ GetPasswordAsync() : Task&lt;string?&gt;</div></div></div><div class="uml-card card-services" dir="ltr"><div class="uml-header"><div class="uml-title">MediaPickerService</div><span class="uml-role-tag">Service</span></div><div class="uml-section"><div class="uml-member tag">: IMediaPickerService</div><div class="uml-member">+ bool <strong>IsCaptureSupported</strong></div></div><div class="uml-section"><div class="uml-member mth">+ CapturePhotoAsync() : Task&lt;string?&gt;</div><div class="uml-member mth">+ PickPhotoAsync() : Task&lt;string?&gt;</div></div></div><div class="uml-card card-services" dir="ltr"><div class="uml-header"><div class="uml-title">ProfileStorageService</div><span class="uml-role-tag">Service</span></div><div class="uml-section"><div class="uml-member tag">: IProfileStorageService</div></div><div class="uml-section"><div class="uml-member mth">+ SaveProfileId() : void</div><div class="uml-member mth">+ GetProfileId() : int</div><div class="uml-member mth">+ SavePasswordAsync() : Task</div><div class="uml-member mth">+ GetPasswordAsync() : Task&lt;string?&gt;</div></div></div></div></div><div class="flow-band"><span class="flow-band-text" dir="ltr">&#8595; ORM / SQL / API Mapping &#8595;</span></div><div class="swimlane lane-mod"><div class="swimlane-label" dir="ltr">Models &amp; DTOs (Domain Data)</div><div class="swimlane-cards"><div class="uml-card card-models" dir="ltr"><div class="uml-header"><div class="uml-title">Profile</div><span class="uml-role-tag">Model</span></div><div class="uml-section"><div class="uml-member">+ int <strong>Id</strong></div><div class="uml-member">+ string <strong>Name</strong></div><div class="uml-member">+ string <strong>Email</strong></div><div class="uml-member">+ string <strong>Password</strong></div></div></div></div></div><div class="uml-legend"><span class="leg-item"><span class="leg-dot dot-views"></span>Views</span><span class="leg-item"><span class="leg-dot dot-vm"></span>ViewModels</span><span class="leg-item"><span class="leg-dot dot-svc"></span>Services / DI</span><span class="leg-item"><span class="leg-dot dot-mod"></span>Models</span><span class="leg-item"><span class="leg-dot dot-dto"></span>DTOs</span><span class="leg-sep">|</span><span class="leg-rel" dir="ltr">&#9472;&#9472;&#9655; Inheritance / Implements</span><span class="leg-rel" dir="ltr">&#9548;&#9548;&#9655; DI Dependency</span><span class="leg-rel" dir="ltr">1:N / M:N Associations</span></div></div>
+    </section>
+  </main>
+</body>
+</html>

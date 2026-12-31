@@ -4,12 +4,73 @@
              xmlns:viewmodels="clr-namespace:SensorsExample.ViewModels"
              x:DataType="viewmodels:ProfilePageViewModel"
              x:Class="SensorsExample.Views.ProfilePage"
-             Title="ProfilePage">
-    <VerticalStackLayout>
-        <Image Aspect="AspectFit" Source="{Binding ProfileImageUrl}">
-            <Image.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding ChangeProfileImageCommand}" />
-            </Image.GestureRecognizers>
-        </Image>
-    </VerticalStackLayout>
-</ContentPage>
+             Title="פרופיל משתמש"
+             FlowDirection="RightToLeft">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="הקש על התמונה לצילום או בחירה מהגלריה"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   TextColor="Gray" />
+
+            <Border StrokeShape="RoundRectangle 80"
+                    HeightRequest="160"
+                    WidthRequest="160"
+                    HorizontalOptions="Center"
+                    StrokeThickness="2"
+                    Stroke="#512BD4">
+                <Image AutomationId="ProfileImage"
+                       Aspect="AspectFill"
+                       Source="{Binding ProfileImageUrl}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ChangeProfileImageCommand}" />
+                    </Image.GestureRecognizers>
+                </Image>
+            </Border>
+
+            <Entry AutomationId="ProfileIdEntry"
+                   Placeholder="מזהה משתמש (Preferences)"
+                   Keyboard="Numeric"
+                   Text="{Binding Id}" />
+
+            <Entry AutomationId="ProfileNameEntry"
+                   Placeholder="שם מלא"
+                   Text="{Binding Name}" />
+
+            <Entry AutomationId="ProfileEmailEntry"
+                   Placeholder="דוא&quot;ל"
+                   Keyboard="Email"
+                   Text="{Binding Email}" />
+
+            <Entry AutomationId="ProfilePasswordEntry"
+                   Placeholder="סיסמה (SecureStorage)"
+                   IsPassword="True"
+                   Text="{Binding Password}" />
+
+            <Editor AutomationId="ProfileBioEditor"
+                    Placeholder="קצת עליי..."
+                    HeightRequest="80"
+                    Text="{Binding Bio}" />
+
+            <Button AutomationId="SaveProfileButton"
+                    Text="שמירת פרופיל"
+                    Command="{Binding SaveProfileCommand}" />
+
+            <Button AutomationId="LoadCredentialsButton"
+                    Text="טעינת נתונים שמורים"
+                    Command="{Binding LoadCredentialsCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               HorizontalOptions="Center" />
+
+            <Label AutomationId="StatusMessageLabel"
+                   Text="{Binding StatusMessage}"
+                   FontSize="13"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
